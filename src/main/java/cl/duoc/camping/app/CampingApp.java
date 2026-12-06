@@ -15,8 +15,8 @@ public class CampingApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-                CampingApp.class.getResource("/cl/duoc/camping/vista/sitio-form-view.fxml"));
-        Scene scene = new Scene(loader.load(), 520, 520);
+                CampingApp.class.getResource("/cl/duoc/camping/vista/sitios-view.fxml"));
+        Scene scene = new Scene(loader.load(), 900, 560);
         stage.setTitle("Camping Bosque Nativo");
         stage.setScene(scene);
         stage.show();

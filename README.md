@@ -21,10 +21,9 @@ Este repositorio es tu fuente de consulta para todo el semestre.
 3. Sin Git: en GitHub abre el selector de ramas (botón que dice `main`), elige el día y descarga con **Code → Download ZIP**.
 
 > Este repositorio es de consulta: no hagas commits en las ramas de los días. Tu código va en tu propio repositorio.
-4. Ejecuta el proyecto desde el IDE (clase `Main`) o con Maven:
-   ```bash
-   mvn compile exec:java
-   ```
+4. Ejecuta el proyecto:
+   - Días 1 a 7 (consola): clase `Main` desde el IDE, o `mvn compile exec:java`.
+   - Desde el día 7 (JavaFX): `mvn javafx:run`, o la clase `app.Launcher` desde el IDE.
 
 Requisitos: JDK 21, Maven (o el que trae el IDE), IntelliJ IDEA Community o el IDE que uses en clases. JavaFX 21.0.6 se agrega el día 7.
 
@@ -54,7 +53,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 5 | S5 | Polimorfismo, interfaces y excepciones | `dia05` | [docs/dia05.md](docs/dia05.md) |
 | 6 | S6 | **EP1** + retro | `dia06` | [docs/dia06.md](docs/dia06.md) |
 | 7 | S7 | JavaFX: Stage, Scene y FXML | `dia07` | [docs/dia07.md](docs/dia07.md) |
-| 8 | S8 | MVC: controlador y validaciones | `dia08` | próximamente |
+| 8 | S8 | MVC: controlador y validaciones | `dia08` | [docs/dia08.md](docs/dia08.md) |
 | 9 | S9 | TableView y ObservableList | `dia09` | próximamente |
 | 10 | S10 | Navegación entre vistas | `dia10` | próximamente |
 | 11 | S11 | **EP2** + retro | `dia11` | próximamente |
