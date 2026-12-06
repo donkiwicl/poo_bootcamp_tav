@@ -18,6 +18,7 @@
             <Button text="Inicio" maxWidth="Infinity" onAction="#onIrInicio"/>
             <Button text="Sitios" maxWidth="Infinity" onAction="#onIrSitios"/>
             <Button text="Reservas" maxWidth="Infinity" onAction="#onIrReservas"/>
+            <Button text="Guardar" maxWidth="Infinity" onAction="#onGuardar"/>
             <Button text="Salir" maxWidth="Infinity" onAction="#onSalir"/>
         </VBox>
     </left>

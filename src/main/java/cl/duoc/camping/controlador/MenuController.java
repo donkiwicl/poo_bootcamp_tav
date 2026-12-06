@@ -16,6 +16,7 @@ import java.io.IOException;
  * Controlador de la ventana principal.
  *
  * DÍA 10: navegación. Cada botón carga un FXML distinto en el centro del BorderPane.
+ * DÍA 12: botón Guardar (persistencia JSON).
  */
 public class MenuController {
 
@@ -45,8 +46,18 @@ public class MenuController {
     }
 
     @FXML
+    public void onGuardar() {
+        try {
+            DatosCamping.getInstancia().guardar();
+            new Alert(Alert.AlertType.INFORMATION, "Datos guardados en la carpeta data/").showAndWait();
+        } catch (IOException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudo guardar: " + e.getMessage()).showAndWait();
+        }
+    }
+
+    @FXML
     public void onSalir() {
-        Platform.exit();
+        Platform.exit();   // llama a CampingApp.stop(), que guarda
     }
 
     /** Carga un FXML (y crea su controlador) y lo pone en el centro. */

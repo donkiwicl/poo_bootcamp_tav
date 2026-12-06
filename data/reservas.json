@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "rut": "12.345.678-5",
+    "codigoSitio": "C-01",
+    "fechaEntrada": "2030-01-10",
+    "fechaSalida": "2030-01-13",
+    "personas": 3
+  },
+  {
+    "id": 2,
+    "rut": "9.876.543-3",
+    "codigoSitio": "K-01",
+    "fechaEntrada": "2030-02-01",
+    "fechaSalida": "2030-02-04",
+    "personas": 4
+  }
+]

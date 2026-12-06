@@ -1,0 +1,29 @@
+[
+  {
+    "tipoSuelo": "pasto",
+    "conSombra": false,
+    "conEnchufe": false,
+    "codigo": "C-01",
+    "nombre": "Sitio junto al estero",
+    "capacidad": 4,
+    "tarifaBaseNoche": 18000
+  },
+  {
+    "tipoSuelo": "tierra",
+    "conSombra": true,
+    "conEnchufe": true,
+    "codigo": "C-02",
+    "nombre": "Sitio bajo los coigües",
+    "capacidad": 6,
+    "tarifaBaseNoche": 22000
+  },
+  {
+    "tipoSuelo": "arena",
+    "conSombra": false,
+    "conEnchufe": true,
+    "codigo": "C-03",
+    "nombre": "Sitio de la playa",
+    "capacidad": 3,
+    "tarifaBaseNoche": 16000
+  }
+]

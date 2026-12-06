@@ -5,8 +5,11 @@ import cl.duoc.camping.modelo.Cliente;
 import cl.duoc.camping.modelo.Reserva;
 import cl.duoc.camping.modelo.Sitio;
 import cl.duoc.camping.modelo.SitioCarpa;
+import cl.duoc.camping.persistencia.ArchivoJson;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+
+import java.io.IOException;
 
 /**
  * Datos compartidos entre las vistas.
@@ -15,6 +18,7 @@ import javafx.collections.ObservableList;
  * dentro de un controlador: cada vez que se abre una vista se crea un
  * controlador NUEVO. Esta clase tiene una única instancia (patrón Singleton)
  * que todos los controladores comparten.
+ * DÍA 12: al iniciar lee los archivos JSON de la carpeta data/; guardar() los escribe.
  */
 public class DatosCamping {
 
@@ -25,8 +29,27 @@ public class DatosCamping {
     private final ObservableList<Reserva> reservas = FXCollections.observableArrayList();
 
     /** Constructor privado: nadie puede hacer new DatosCamping() desde afuera. */
+    private final ArchivoJson archivo = new ArchivoJson("data");
+
     private DatosCamping() {
-        cargarDatosDeEjemplo();
+        try {
+            if (archivo.existenDatos()) {
+                sitios.addAll(archivo.cargarSitios());
+                clientes.addAll(archivo.cargarClientes());
+                reservas.addAll(archivo.cargarReservas(sitios, clientes));
+            } else {
+                cargarDatosDeEjemplo();
+            }
+        } catch (IOException | RuntimeException e) {
+            // Archivo dañado o ilegible: partimos con datos de ejemplo
+            System.err.println("No se pudieron leer los datos: " + e.getMessage());
+            cargarDatosDeEjemplo();
+        }
+    }
+
+    /** Escribe todo en data/*.json. */
+    public void guardar() throws IOException {
+        archivo.guardar(sitios, clientes, reservas);
     }
 
     public static DatosCamping getInstancia() {

@@ -1,0 +1,18 @@
+[
+  {
+    "dormitorios": 2,
+    "conCocina": true,
+    "codigo": "K-01",
+    "nombre": "Los Arrayanes",
+    "capacidad": 5,
+    "tarifaBaseNoche": 45000
+  },
+  {
+    "dormitorios": 1,
+    "conCocina": false,
+    "codigo": "K-02",
+    "nombre": "El Maitén",
+    "capacidad": 2,
+    "tarifaBaseNoche": 35000
+  }
+]
