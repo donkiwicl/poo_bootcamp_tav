@@ -3,10 +3,10 @@ package cl.duoc.camping.modelo;
 /**
  * Un sitio arrendable del camping.
  *
- * DÍA 2: primera versión, clase concreta y encapsulada.
- * El día 4 se convierte en clase abstracta con dos subclases.
+ * DÍA 4: clase ABSTRACTA. No existe "un sitio" a secas:
+ * existe un SitioCarpa o una Cabana. Cada subclase sabe calcular su tarifa.
  */
-public class Sitio {
+public abstract class Sitio {
 
     private String codigo;          // ej: "C-01"
     private String nombre;          // ej: "Sitio junto al estero"
@@ -64,10 +64,11 @@ public class Sitio {
         this.tarifaBaseNoche = tarifaBaseNoche;
     }
 
-    /** Por ahora la tarifa por noche es la base. Cambia el día 4. */
-    public int calcularTarifaNoche() {
-        return tarifaBaseNoche;
-    }
+    /** Cada subclase define cómo se calcula su tarifa por noche. */
+    public abstract int calcularTarifaNoche();
+
+    /** "Carpa" o "Cabaña". */
+    public abstract String getTipo();
 
     public boolean admite(int personas) {
         return personas >= 1 && personas <= capacidad;
@@ -75,7 +76,7 @@ public class Sitio {
 
     @Override
     public String toString() {
-        return "[" + codigo + "] " + nombre + " - capacidad " + capacidad
+        return "[" + codigo + "] " + getTipo() + ": " + nombre + " - capacidad " + capacidad
                 + " - $" + calcularTarifaNoche() + " por noche";
     }
 }

@@ -1,8 +1,10 @@
 package cl.duoc.camping.gestor;
 
+import cl.duoc.camping.modelo.Cabana;
 import cl.duoc.camping.modelo.Cliente;
 import cl.duoc.camping.modelo.Reserva;
 import cl.duoc.camping.modelo.Sitio;
+import cl.duoc.camping.modelo.SitioCarpa;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -107,9 +109,9 @@ public class GestorCamping {
 
     /** Datos de ejemplo para no partir de cero en cada ejecución. */
     public void cargarDatosDeEjemplo() {
-        agregarSitio(new Sitio("C-01", "Sitio junto al estero", 4, 18000));
-        agregarSitio(new Sitio("C-02", "Sitio bajo los coigües", 6, 22000));
-        agregarSitio(new Sitio("K-01", "Cabaña Los Arrayanes", 5, 55000));
+        agregarSitio(new SitioCarpa("C-01", "Sitio junto al estero", 4, 18000, "pasto", false));
+        agregarSitio(new SitioCarpa("C-02", "Sitio bajo los coigües", 6, 22000, "tierra", true));
+        agregarSitio(new Cabana("K-01", "Los Arrayanes", 5, 45000, 2, true));
         agregarCliente(new Cliente("12.345.678-5", "Ana Pérez", "ana@correo.cl", "+56 9 1234 5678"));
         agregarCliente(new Cliente("9.876.543-3", "Benjamín Soto", "bsoto@correo.cl", ""));
     }

@@ -1,9 +1,11 @@
 package cl.duoc.camping;
 
 import cl.duoc.camping.gestor.GestorCamping;
+import cl.duoc.camping.modelo.Cabana;
 import cl.duoc.camping.modelo.Cliente;
 import cl.duoc.camping.modelo.Reserva;
 import cl.duoc.camping.modelo.Sitio;
+import cl.duoc.camping.modelo.SitioCarpa;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -12,7 +14,7 @@ import java.util.Scanner;
 /**
  * Camping Bosque Nativo - DSY1102 Bootcamp TAV
  *
- * DÍA 3: menú por consola sobre la clase gestora.
+ * DÍA 4: el menú crea SitioCarpa o Cabana según lo que elija el usuario.
  */
 public class Main {
 
@@ -66,11 +68,26 @@ public class Main {
     }
 
     private static void agregarSitio() {
+        int tipo = leerEntero("Tipo (1 = carpa, 2 = cabaña): ");
+        if (tipo != 1 && tipo != 2) {
+            System.out.println("Tipo no válido");
+            return;
+        }
         String codigo = leerTexto("Código: ");
         String nombre = leerTexto("Nombre: ");
         int capacidad = leerEntero("Capacidad: ");
         int tarifa = leerEntero("Tarifa base por noche: ");
-        Sitio nuevo = new Sitio(codigo, nombre, capacidad, tarifa);
+
+        Sitio nuevo;   // variable del tipo PADRE...
+        if (tipo == 1) {
+            String suelo = leerTexto("Tipo de suelo (pasto/tierra/arena): ");
+            boolean sombra = leerTexto("¿Tiene sombra? (s/n): ").trim().equalsIgnoreCase("s");
+            nuevo = new SitioCarpa(codigo, nombre, capacidad, tarifa, suelo, sombra);   // ...objeto de la subclase
+        } else {
+            int dormitorios = leerEntero("Dormitorios: ");
+            boolean cocina = leerTexto("¿Tiene cocina? (s/n): ").trim().equalsIgnoreCase("s");
+            nuevo = new Cabana(codigo, nombre, capacidad, tarifa, dormitorios, cocina);
+        }
         System.out.println(gestor.agregarSitio(nuevo) ? "Sitio agregado" : "Ya existe un sitio con ese código");
     }
 
