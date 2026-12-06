@@ -2,7 +2,7 @@
 
 Caso transversal de **Desarrollo Orientado a Objetos (DSY1102)** en formato bootcamp: 18 clases, cada una equivalente a una semana del semestre regular.
 
-Un solo proyecto acompaña todo el bootcamp: cada clase agrega una pieza y queda guardada en un **tag** (`dia01`, `dia02`, …).
+Un solo proyecto acompaña todo el bootcamp: cada clase agrega una pieza y queda guardada en una **rama** (`dia01`, `dia02`, …). La rama `main` siempre tiene la versión más reciente.
 Este repositorio es tu fuente de consulta para todo el semestre.
 
 ## Cómo usar este repositorio
@@ -12,13 +12,15 @@ Este repositorio es tu fuente de consulta para todo el semestre.
    git clone https://github.com/donkiwicl/poo_bootcamp_tav.git
    cd poo_bootcamp_tav
    ```
-2. Para ver el proyecto tal como quedó al cierre de una clase:
+2. Para ver el proyecto tal como quedó al cierre de una clase, cámbiate a la rama de ese día:
    ```bash
-   git fetch --tags
+   git fetch origin
    git checkout dia03
    ```
-   Vuelve a la última versión con `git checkout main`.
-3. Sin Git: en GitHub entra a **Tags**, elige el día y descarga el `.zip`.
+   Vuelve a la última versión con `git checkout main`. Para traer las ramas de días nuevos, repite `git fetch origin`.
+3. Sin Git: en GitHub abre el selector de ramas (botón que dice `main`), elige el día y descarga con **Code → Download ZIP**.
+
+> Este repositorio es de consulta: no hagas commits en las ramas de los días. Tu código va en tu propio repositorio.
 4. Ejecuta el proyecto desde el IDE (clase `Main`) o con Maven:
    ```bash
    mvn compile exec:java
@@ -37,7 +39,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 
 ## Índice de clases
 
-| Día | Semana equivalente | Tema | Tag | Guía |
+| Día | Semana equivalente | Tema | Rama | Guía |
 |---|---|---|---|---|
 | 1 | S1 | Entorno, Git y repaso de sintaxis Java | `dia01` | [docs/dia01.md](docs/dia01.md) |
 | 2 | S2 | Clases, objetos y encapsulamiento | `dia02` | próximamente |
@@ -56,9 +58,9 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 15 | S15 | Integración JavaFX + DAO | `dia15` | próximamente |
 | 16 | S16 | **EP3** + retro y avance EFT | `dia16` | próximamente |
 | 17 | S17 | Repaso y recuperativo | `dia17` | próximamente |
-| 18 | S18 | **Defensa EFT** | `v1.0` | próximamente |
+| 18 | S18 | **Defensa EFT** | `dia18` | próximamente |
 
-En días de prueba el tag no avanza: el código es el mismo del día anterior.
+En días de prueba la rama tiene el mismo código del día anterior; solo cambia la guía, que trae la retro.
 
 ## Entregas
 

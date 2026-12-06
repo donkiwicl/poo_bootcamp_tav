@@ -1,6 +1,6 @@
 # Día 1 · Entorno, Git y repaso de sintaxis Java
 
-**Equivale a la semana 1** · Tag: `dia01`
+**Equivale a la semana 1** · Rama: `dia01`
 
 ## Objetivo
 
@@ -38,7 +38,7 @@ Abre el proyecto en el IDE como **proyecto Maven** (abre la carpeta que contiene
 | `git commit -m "mensaje"` | Guardar una versión con un mensaje |
 | `git push` | Subir tus commits a GitHub |
 
-Y para este curso: `git checkout dia01` te lleva al código del día 1; `git checkout main` te devuelve a la última versión.
+Y para este curso: `git checkout dia01` te lleva a la rama con el código del día 1; `git checkout main` te devuelve a la última versión. Cuando se publique un día nuevo, ejecuta antes `git fetch origin`.
 
 > Si vas a escribir tu propio código, hazlo en **tu** repositorio, no en éste. Este repositorio es de consulta.
 
@@ -92,7 +92,7 @@ Al final de `Main` hay un problema a propósito: como los atributos son `public`
 Responde en una línea cada una:
 
 1. ¿Qué diferencia hay entre una clase y un objeto?
-2. ¿Qué comando de Git usas para ver el código del día 1?
+2. ¿Qué comando de Git usas para cambiarte a la rama del día 1?
 3. ¿Qué problema tiene que los atributos de `Cliente` sean `public`?
 
 ---
