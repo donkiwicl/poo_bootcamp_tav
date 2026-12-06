@@ -53,7 +53,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 4 | S4 | Herencia y clases abstractas | `dia04` | [docs/dia04.md](docs/dia04.md) |
 | 5 | S5 | Polimorfismo, interfaces y excepciones | `dia05` | [docs/dia05.md](docs/dia05.md) |
 | 6 | S6 | **EP1** + retro | `dia06` | [docs/dia06.md](docs/dia06.md) |
-| 7 | S7 | JavaFX: Stage, Scene y FXML | `dia07` | próximamente |
+| 7 | S7 | JavaFX: Stage, Scene y FXML | `dia07` | [docs/dia07.md](docs/dia07.md) |
 | 8 | S8 | MVC: controlador y validaciones | `dia08` | próximamente |
 | 9 | S9 | TableView y ObservableList | `dia09` | próximamente |
 | 10 | S10 | Navegación entre vistas | `dia10` | próximamente |
