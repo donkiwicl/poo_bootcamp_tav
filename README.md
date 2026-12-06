@@ -56,7 +56,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 8 | S8 | MVC: controlador y validaciones | `dia08` | [docs/dia08.md](docs/dia08.md) |
 | 9 | S9 | TableView y ObservableList | `dia09` | [docs/dia09.md](docs/dia09.md) |
 | 10 | S10 | Navegación entre vistas | `dia10` | [docs/dia10.md](docs/dia10.md) |
-| 11 | S11 | **EP2** + retro | `dia11` | próximamente |
+| 11 | S11 | **EP2** + retro | `dia11` | [docs/dia11.md](docs/dia11.md) |
 | 12 | S12 | Persistencia JSON · lanzamiento EFT | `dia12` | próximamente |
 | 13 | S13 | SQL: MySQL y Oracle | `dia13` | próximamente |
 | 14 | S14 | JDBC y patrón DAO | `dia14` | próximamente |
