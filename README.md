@@ -59,7 +59,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 11 | S11 | **EP2** + retro | `dia11` | [docs/dia11.md](docs/dia11.md) |
 | 12 | S12 | Persistencia JSON · lanzamiento EFT | `dia12` | [docs/dia12.md](docs/dia12.md) |
 | 13 | S13 | SQL: MySQL y Oracle | `dia13` | [docs/dia13.md](docs/dia13.md) |
-| 14 | S14 | JDBC y patrón DAO | `dia14` | próximamente |
+| 14 | S14 | JDBC y patrón DAO | `dia14` | [docs/dia14.md](docs/dia14.md) |
 | 15 | S15 | Integración JavaFX + DAO | `dia15` | próximamente |
 | 16 | S16 | **EP3** + retro y avance EFT | `dia16` | próximamente |
 | 17 | S17 | Repaso y recuperativo | `dia17` | próximamente |
