@@ -1,5 +1,6 @@
 package cl.duoc.camping.controlador;
 
+import cl.duoc.camping.dao.SitioDAO;
 import cl.duoc.camping.datos.DatosCamping;
 import cl.duoc.camping.modelo.Cabana;
 import cl.duoc.camping.modelo.Reserva;
@@ -21,6 +22,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
+import java.sql.SQLException;
 import java.util.Optional;
 
 /**
@@ -29,6 +31,8 @@ import java.util.Optional;
  * DÍA 8: MVC. El controlador asume el trabajo de GestorCamping con los sitios.
  * DÍA 9: ObservableList + TableView. La tabla se actualiza sola al cambiar la lista.
  * DÍA 10: la lista ya no vive aquí: viene de DatosCamping, compartida con la vista de reservas.
+ * DÍA 15: cada operación se escribe primero en la base de datos (SitioDAO)
+ *         y, si funcionó, se refleja en la lista de la interfaz.
  */
 public class SitioController {
 
@@ -63,6 +67,7 @@ public class SitioController {
 
     // ---------- Datos (compartidos) ----------
     private final ObservableList<Sitio> sitios = DatosCamping.getInstancia().getSitios();
+    private final SitioDAO sitioDAO = new SitioDAO();
 
     @FXML
     public void initialize() {
@@ -124,8 +129,11 @@ public class SitioController {
                         "Ya existe un sitio con código " + nuevo.getCodigo());
                 return;
             }
-            sitios.add(nuevo);              // ¡sin refrescar a mano!
+            sitioDAO.insertar(nuevo);       // 1. base de datos
+            sitios.add(nuevo);              // 2. interfaz
             tablaSitios.getSelectionModel().select(nuevo);
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         } catch (NumberFormatException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Capacidad, tarifa y dormitorios deben ser números enteros.");
         } catch (IllegalArgumentException e) {
@@ -154,9 +162,14 @@ public class SitioController {
                 cabana.setDormitorios(Integer.parseInt(txtDormitorios.getText().trim()));
                 cabana.setConCocina(chkCocina.isSelected());
             }
+            sitioDAO.actualizar(s);
             // Cambió un objeto DENTRO de la lista (no la lista): pedimos redibujar
             tablaSitios.refresh();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Sitio actualizado", s.toString());
+        } catch (SQLException e) {
+            // El objeto en memoria ya cambió pero la BD no: recargamos para no mostrar datos falsos
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+            DatosCamping.getInstancia().recargar();
         } catch (NumberFormatException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Capacidad, tarifa y dormitorios deben ser números enteros.");
         } catch (IllegalArgumentException e) {
@@ -184,8 +197,13 @@ public class SitioController {
         confirmar.setHeaderText(null);
         Optional<ButtonType> respuesta = confirmar.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
-            sitios.remove(s);
-            onLimpiar();
+            try {
+                sitioDAO.eliminar(s.getCodigo());
+                sitios.remove(s);
+                onLimpiar();
+            } catch (SQLException e) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+            }
         }
     }
 

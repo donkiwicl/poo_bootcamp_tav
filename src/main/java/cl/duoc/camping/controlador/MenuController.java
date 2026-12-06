@@ -17,6 +17,8 @@ import java.io.IOException;
  *
  * DÍA 10: navegación. Cada botón carga un FXML distinto en el centro del BorderPane.
  * DÍA 12: botón Guardar (persistencia JSON).
+ * DÍA 15: los datos vienen de la base de datos. Guardar pasa a "Exportar JSON" (respaldo)
+ *         y se agrega "Recargar BD".
  */
 public class MenuController {
 
@@ -27,6 +29,7 @@ public class MenuController {
     @FXML
     public void initialize() {
         actualizarResumen();
+        mostrarErrorDeCargaSiHay();
     }
 
     @FXML
@@ -46,18 +49,35 @@ public class MenuController {
     }
 
     @FXML
-    public void onGuardar() {
+    public void onRecargar() {
+        DatosCamping.getInstancia().recargar();
+        actualizarResumen();
+        contenedor.setCenter(panelInicio);
+        mostrarErrorDeCargaSiHay();
+    }
+
+    @FXML
+    public void onExportarJson() {
         try {
-            DatosCamping.getInstancia().guardar();
-            new Alert(Alert.AlertType.INFORMATION, "Datos guardados en la carpeta data/").showAndWait();
+            DatosCamping.getInstancia().exportarJson();
+            new Alert(Alert.AlertType.INFORMATION, "Respaldo exportado en la carpeta data/").showAndWait();
         } catch (IOException e) {
-            new Alert(Alert.AlertType.ERROR, "No se pudo guardar: " + e.getMessage()).showAndWait();
+            new Alert(Alert.AlertType.ERROR, "No se pudo exportar: " + e.getMessage()).showAndWait();
+        }
+    }
+
+    private void mostrarErrorDeCargaSiHay() {
+        String error = DatosCamping.getInstancia().getErrorDeCarga();
+        if (error != null) {
+            new Alert(Alert.AlertType.ERROR,
+                    "No se pudo conectar a la base de datos.\n" + error
+                    + "\n\nRevisa db.properties y que el motor esté encendido.").showAndWait();
         }
     }
 
     @FXML
     public void onSalir() {
-        Platform.exit();   // llama a CampingApp.stop(), que guarda
+        Platform.exit();
     }
 
     /** Carga un FXML (y crea su controlador) y lo pone en el centro. */

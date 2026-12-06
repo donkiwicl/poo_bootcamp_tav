@@ -1,5 +1,7 @@
 package cl.duoc.camping.controlador;
 
+import cl.duoc.camping.dao.ClienteDAO;
+import cl.duoc.camping.dao.ReservaDAO;
 import cl.duoc.camping.datos.DatosCamping;
 import cl.duoc.camping.excepciones.ReservaInvalidaException;
 import cl.duoc.camping.modelo.Cliente;
@@ -20,6 +22,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -28,6 +31,7 @@ import java.util.Optional;
  *
  * DÍA 10: segunda vista. Comparte sitios y clientes con el resto vía DatosCamping.
  * Reutiliza Reserva (día 3) y ReservaInvalidaException (día 5).
+ * DÍA 15: reservas y clientes se escriben en la base de datos (ReservaDAO, ClienteDAO).
  */
 public class ReservaController {
 
@@ -55,6 +59,8 @@ public class ReservaController {
 
     private final DatosCamping datos = DatosCamping.getInstancia();
     private final ObservableList<Reserva> reservas = datos.getReservas();
+    private final ReservaDAO reservaDAO = new ReservaDAO();
+    private final ClienteDAO clienteDAO = new ClienteDAO();
 
     @FXML
     public void initialize() {
@@ -90,30 +96,36 @@ public class ReservaController {
             mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Personas debe ser un número entero.");
         } catch (ReservaInvalidaException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "No se pudo reservar", e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }
     }
 
     /** Reglas del negocio para reservar (antes en GestorCamping.crearReserva). */
     private Reserva crearReserva(Cliente cliente, Sitio sitio, LocalDate entrada, LocalDate salida, int personas)
-            throws ReservaInvalidaException {
+            throws ReservaInvalidaException, SQLException {
         if (cliente == null || sitio == null) {
             throw new ReservaInvalidaException("Seleccione cliente y sitio");
         }
         if (entrada == null || salida == null) {
             throw new ReservaInvalidaException("Seleccione las fechas");
         }
-        for (Reserva r : reservas) {
-            if (r.getSitio() == sitio && r.seCruzaCon(entrada, salida)) {
-                throw new ReservaInvalidaException("El sitio " + sitio.getCodigo() + " ya está reservado en esas fechas");
-            }
+        // La disponibilidad ahora la responde la base de datos (consulta del día 13)
+        if (!reservaDAO.estaDisponible(sitio, entrada, salida)) {
+            throw new ReservaInvalidaException("El sitio " + sitio.getCodigo() + " ya está reservado en esas fechas");
         }
         try {
-            Reserva nueva = new Reserva(cliente, sitio, entrada, salida, personas);
-            reservas.add(nueva);
-            return nueva;
+            // 1. Validar con el modelo ANTES de tocar la base de datos
+            new Reserva(-1, cliente, sitio, entrada, salida, personas);
         } catch (IllegalArgumentException e) {
             throw new ReservaInvalidaException(e.getMessage());
         }
+        // 2. Insertar: la base de datos genera el id
+        int id = reservaDAO.insertar(cliente, sitio, entrada, salida, personas);
+        // 3. Reflejar en la interfaz con el id real
+        Reserva nueva = new Reserva(id, cliente, sitio, entrada, salida, personas);
+        reservas.add(nueva);
+        return nueva;
     }
 
     @FXML
@@ -127,7 +139,12 @@ public class ReservaController {
         confirmar.setHeaderText(null);
         Optional<ButtonType> respuesta = confirmar.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
-            reservas.remove(r);
+            try {
+                reservaDAO.eliminar(r.getId());
+                reservas.remove(r);
+            } catch (SQLException e) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+            }
         }
     }
 
@@ -159,6 +176,7 @@ public class ReservaController {
                     return;
                 }
             }
+            clienteDAO.insertar(nuevo);
             datos.getClientes().add(nuevo);
             cbCliente.setValue(nuevo);
             txtRut.clear();
@@ -167,6 +185,8 @@ public class ReservaController {
             txtTelefono.clear();
         } catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Cliente inválido", e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }
     }
 
