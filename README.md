@@ -1,0 +1,72 @@
+# Camping Bosque Nativo · DSY1102 Bootcamp TAV
+
+Caso transversal de **Desarrollo Orientado a Objetos (DSY1102)** en formato bootcamp: 18 clases, cada una equivalente a una semana del semestre regular.
+
+Un solo proyecto acompaña todo el bootcamp: cada clase agrega una pieza y queda guardada en un **tag** (`dia01`, `dia02`, …).
+Este repositorio es tu fuente de consulta para todo el semestre.
+
+## Cómo usar este repositorio
+
+1. Clónalo una vez:
+   ```bash
+   git clone https://github.com/donkiwicl/poo_bootcamp_tav.git
+   cd poo_bootcamp_tav
+   ```
+2. Para ver el proyecto tal como quedó al cierre de una clase:
+   ```bash
+   git fetch --tags
+   git checkout dia03
+   ```
+   Vuelve a la última versión con `git checkout main`.
+3. Sin Git: en GitHub entra a **Tags**, elige el día y descarga el `.zip`.
+4. Ejecuta el proyecto desde el IDE (clase `Main`) o con Maven:
+   ```bash
+   mvn compile exec:java
+   ```
+
+Requisitos: JDK 21, Maven (o el que trae el IDE), IntelliJ IDEA Community o el IDE que uses en clases. JavaFX 21.0.6 se agrega el día 7.
+
+## El caso
+
+El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la temporada de verano y necesita un sistema para administrar sitios, clientes y reservas.
+
+- `Cliente`: rut, nombre, email, teléfono.
+- `Sitio` (abstracta) → `SitioCarpa`, `Cabana`.
+- Interfaz `ConServicioElectrico`.
+- `Reserva`: cliente + sitio + fechas.
+
+## Índice de clases
+
+| Día | Semana equivalente | Tema | Tag | Guía |
+|---|---|---|---|---|
+| 1 | S1 | Entorno, Git y repaso de sintaxis Java | `dia01` | [docs/dia01.md](docs/dia01.md) |
+| 2 | S2 | Clases, objetos y encapsulamiento | `dia02` | próximamente |
+| 3 | S3 | Composición, ArrayList y clase gestora | `dia03` | próximamente |
+| 4 | S4 | Herencia y clases abstractas | `dia04` | próximamente |
+| 5 | S5 | Polimorfismo, interfaces y excepciones | `dia05` | próximamente |
+| 6 | S6 | **EP1** + retro | `dia06` | próximamente |
+| 7 | S7 | JavaFX: Stage, Scene y FXML | `dia07` | próximamente |
+| 8 | S8 | MVC: controlador y validaciones | `dia08` | próximamente |
+| 9 | S9 | TableView y ObservableList | `dia09` | próximamente |
+| 10 | S10 | Navegación entre vistas | `dia10` | próximamente |
+| 11 | S11 | **EP2** + retro | `dia11` | próximamente |
+| 12 | S12 | Persistencia JSON · lanzamiento EFT | `dia12` | próximamente |
+| 13 | S13 | SQL: MySQL y Oracle | `dia13` | próximamente |
+| 14 | S14 | JDBC y patrón DAO | `dia14` | próximamente |
+| 15 | S15 | Integración JavaFX + DAO | `dia15` | próximamente |
+| 16 | S16 | **EP3** + retro y avance EFT | `dia16` | próximamente |
+| 17 | S17 | Repaso y recuperativo | `dia17` | próximamente |
+| 18 | S18 | **Defensa EFT** | `v1.0` | próximamente |
+
+En días de prueba el tag no avanza: el código es el mismo del día anterior.
+
+## Entregas
+
+Todas las entregas vencen el **sábado de la semana respectiva a las 11:59 AM**.
+
+- Registro del caso EFT: sábado de la semana del día 12.
+- Entrega EFT (caso y código): sábado de la semana del día 17.
+
+## Contacto
+
+Profesor Roberto Moreno · rob.morenop@profesor.duoc.cl
