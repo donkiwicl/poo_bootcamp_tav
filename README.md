@@ -54,7 +54,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 6 | S6 | **EP1** + retro | `dia06` | [docs/dia06.md](docs/dia06.md) |
 | 7 | S7 | JavaFX: Stage, Scene y FXML | `dia07` | [docs/dia07.md](docs/dia07.md) |
 | 8 | S8 | MVC: controlador y validaciones | `dia08` | [docs/dia08.md](docs/dia08.md) |
-| 9 | S9 | TableView y ObservableList | `dia09` | próximamente |
+| 9 | S9 | TableView y ObservableList | `dia09` | [docs/dia09.md](docs/dia09.md) |
 | 10 | S10 | Navegación entre vistas | `dia10` | próximamente |
 | 11 | S11 | **EP2** + retro | `dia11` | próximamente |
 | 12 | S12 | Persistencia JSON · lanzamiento EFT | `dia12` | próximamente |

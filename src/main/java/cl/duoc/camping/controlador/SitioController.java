@@ -3,31 +3,34 @@ package cl.duoc.camping.controlador;
 import cl.duoc.camping.modelo.Cabana;
 import cl.duoc.camping.modelo.Sitio;
 import cl.duoc.camping.modelo.SitioCarpa;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
-import java.util.ArrayList;
 import java.util.Optional;
 
 /**
  * Controlador de la vista de sitios.
  *
- * DÍA 8: MVC.
- *  - Modelo: Sitio, SitioCarpa, Cabana (sin cambios)
- *  - Vista: sitios-view.fxml
- *  - Controlador: esta clase. Asume el trabajo que hacía GestorCamping
- *    con los sitios: guardar la lista, evitar duplicados, eliminar.
+ * DÍA 8: MVC. El controlador asume el trabajo de GestorCamping con los sitios.
+ * DÍA 9: ObservableList + TableView. La tabla se actualiza sola al cambiar la lista.
  */
 public class SitioController {
 
-    // ---------- Vista ----------
+    // ---------- Vista: formulario ----------
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtCodigo;
     @FXML private TextField txtNombre;
@@ -43,12 +46,21 @@ public class SitioController {
     @FXML private TextField txtDormitorios;
     @FXML private CheckBox chkCocina;
 
-    @FXML private TextField txtCodigoEliminar;
-    @FXML private Label lblTotal;
-    @FXML private TextArea txtListado;
+    @FXML private Button btnAgregar;
+    @FXML private Button btnActualizar;
+    @FXML private Button btnEliminar;
 
-    // ---------- Datos (antes en GestorCamping) ----------
-    private final ArrayList<Sitio> sitios = new ArrayList<>();
+    // ---------- Vista: tabla ----------
+    @FXML private Label lblTotal;
+    @FXML private TableView<Sitio> tablaSitios;
+    @FXML private TableColumn<Sitio, String> colCodigo;
+    @FXML private TableColumn<Sitio, String> colTipo;
+    @FXML private TableColumn<Sitio, String> colNombre;
+    @FXML private TableColumn<Sitio, Integer> colCapacidad;
+    @FXML private TableColumn<Sitio, Integer> colTarifa;
+
+    // ---------- Datos ----------
+    private final ObservableList<Sitio> sitios = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
@@ -58,10 +70,38 @@ public class SitioController {
         cbSuelo.getSelectionModel().selectFirst();
         onCambiarTipo();
 
+        configurarTabla();
+
         sitios.add(new SitioCarpa("C-01", "Sitio junto al estero", 4, 18000, "pasto", false, false));
         sitios.add(new SitioCarpa("C-02", "Sitio bajo los coigües", 6, 22000, "tierra", true, true));
         sitios.add(new Cabana("K-01", "Los Arrayanes", 5, 45000, 2, true));
-        refrescarListado();
+
+        modoNuevo();
+    }
+
+    private void configurarTabla() {
+        // PropertyValueFactory("codigo") busca el método getCodigo()
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));          // getTipo()
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colCapacidad.setCellValueFactory(new PropertyValueFactory<>("capacidad"));
+        // calcularTarifaNoche() no es un getter: usamos una lambda
+        colTarifa.setCellValueFactory(fila ->
+                new SimpleIntegerProperty(fila.getValue().calcularTarifaNoche()).asObject());
+
+        tablaSitios.setItems(sitios);   // la tabla OBSERVA la lista
+
+        // Al seleccionar una fila, cargarla en el formulario
+        tablaSitios.getSelectionModel().selectedItemProperty().addListener(
+                (obs, anterior, seleccionado) -> {
+                    if (seleccionado != null) {
+                        cargarEnFormulario(seleccionado);
+                    }
+                });
+
+        // El total también se actualiza solo
+        sitios.addListener((ListChangeListener<Sitio>) cambio -> actualizarTotal());
+        actualizarTotal();
     }
 
     @FXML
@@ -73,51 +113,66 @@ public class SitioController {
         panelCabana.setManaged(!esCarpa);
     }
 
+    // ==================== CREATE ====================
+
     @FXML
     public void onAgregar() {
-        // 1. Validaciones de la VISTA: campos vacíos y números
-        if (txtCodigo.getText().isBlank() || txtNombre.getText().isBlank()
-                || txtCapacidad.getText().isBlank() || txtTarifa.getText().isBlank()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Campos obligatorios",
-                    "Complete código, nombre, capacidad y tarifa.");
+        if (!camposBasicosCompletos()) {
             return;
         }
-        int capacidad;
-        int tarifa;
         try {
-            capacidad = Integer.parseInt(txtCapacidad.getText().trim());
-            tarifa = Integer.parseInt(txtTarifa.getText().trim());
-        } catch (NumberFormatException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Capacidad y tarifa deben ser números enteros.");
-            return;
-        }
-
-        // 2. Validaciones del MODELO: las de siempre, vía IllegalArgumentException
-        try {
-            Sitio nuevo = crearSitioDesdeFormulario(capacidad, tarifa);
-
-            // 3. Reglas de la colección (antes en el gestor)
+            Sitio nuevo = crearSitioDesdeFormulario();
             if (buscarSitio(nuevo.getCodigo()) != null) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Código repetido",
                         "Ya existe un sitio con código " + nuevo.getCodigo());
                 return;
             }
-            sitios.add(nuevo);
-            refrescarListado();
-            onLimpiar();
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Sitio agregado", nuevo.toString());
+            sitios.add(nuevo);              // ¡sin refrescar a mano!
+            tablaSitios.getSelectionModel().select(nuevo);
         } catch (NumberFormatException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Dormitorios debe ser un número entero.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Capacidad, tarifa y dormitorios deben ser números enteros.");
         } catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "No se pudo agregar", e.getMessage());
         }
     }
 
+    // ==================== UPDATE ====================
+
+    @FXML
+    public void onActualizar() {
+        Sitio s = tablaSitios.getSelectionModel().getSelectedItem();
+        if (s == null || !camposBasicosCompletos()) {
+            return;
+        }
+        try {
+            // El código y el tipo no se editan: se modifican los demás atributos con sus setters
+            s.setNombre(txtNombre.getText());
+            s.setCapacidad(Integer.parseInt(txtCapacidad.getText().trim()));
+            s.setTarifaBaseNoche(Integer.parseInt(txtTarifa.getText().trim()));
+            if (s instanceof SitioCarpa carpa) {
+                carpa.setTipoSuelo(cbSuelo.getValue());
+                carpa.setConSombra(chkSombra.isSelected());
+                carpa.setConEnchufe(chkEnchufe.isSelected());
+            } else if (s instanceof Cabana cabana) {
+                cabana.setDormitorios(Integer.parseInt(txtDormitorios.getText().trim()));
+                cabana.setConCocina(chkCocina.isSelected());
+            }
+            // Cambió un objeto DENTRO de la lista (no la lista): pedimos redibujar
+            tablaSitios.refresh();
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Sitio actualizado", s.toString());
+        } catch (NumberFormatException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Dato inválido", "Capacidad, tarifa y dormitorios deben ser números enteros.");
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No se pudo actualizar", e.getMessage());
+        }
+    }
+
+    // ==================== DELETE ====================
+
     @FXML
     public void onEliminar() {
-        Sitio s = buscarSitio(txtCodigoEliminar.getText());
+        Sitio s = tablaSitios.getSelectionModel().getSelectedItem();
         if (s == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "No encontrado", "No existe ese código.");
             return;
         }
         Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION,
@@ -126,13 +181,13 @@ public class SitioController {
         Optional<ButtonType> respuesta = confirmar.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             sitios.remove(s);
-            txtCodigoEliminar.clear();
-            refrescarListado();
+            onLimpiar();
         }
     }
 
     @FXML
     public void onLimpiar() {
+        tablaSitios.getSelectionModel().clearSelection();
         txtCodigo.clear();
         txtNombre.clear();
         txtCapacidad.clear();
@@ -141,12 +196,55 @@ public class SitioController {
         chkSombra.setSelected(false);
         chkEnchufe.setSelected(false);
         chkCocina.setSelected(false);
-        txtCodigo.requestFocus();
+        modoNuevo();
     }
 
     // ---------- apoyo ----------
 
-    private Sitio crearSitioDesdeFormulario(int capacidad, int tarifa) {
+    private void cargarEnFormulario(Sitio s) {
+        cbTipo.setValue(s.getTipo());
+        onCambiarTipo();
+        txtCodigo.setText(s.getCodigo());
+        txtNombre.setText(s.getNombre());
+        txtCapacidad.setText(String.valueOf(s.getCapacidad()));
+        txtTarifa.setText(String.valueOf(s.getTarifaBaseNoche()));
+        if (s instanceof SitioCarpa carpa) {
+            cbSuelo.setValue(carpa.getTipoSuelo());
+            chkSombra.setSelected(carpa.isConSombra());
+            chkEnchufe.setSelected(carpa.isConEnchufe());
+        } else if (s instanceof Cabana cabana) {
+            txtDormitorios.setText(String.valueOf(cabana.getDormitorios()));
+            chkCocina.setSelected(cabana.isConCocina());
+        }
+        // Modo edición
+        txtCodigo.setDisable(true);
+        cbTipo.setDisable(true);
+        btnAgregar.setDisable(true);
+        btnActualizar.setDisable(false);
+        btnEliminar.setDisable(false);
+    }
+
+    private void modoNuevo() {
+        txtCodigo.setDisable(false);
+        cbTipo.setDisable(false);
+        btnAgregar.setDisable(false);
+        btnActualizar.setDisable(true);
+        btnEliminar.setDisable(true);
+    }
+
+    private boolean camposBasicosCompletos() {
+        if (txtCodigo.getText().isBlank() || txtNombre.getText().isBlank()
+                || txtCapacidad.getText().isBlank() || txtTarifa.getText().isBlank()) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Campos obligatorios",
+                    "Complete código, nombre, capacidad y tarifa.");
+            return false;
+        }
+        return true;
+    }
+
+    private Sitio crearSitioDesdeFormulario() {
+        int capacidad = Integer.parseInt(txtCapacidad.getText().trim());
+        int tarifa = Integer.parseInt(txtTarifa.getText().trim());
         if ("Carpa".equals(cbTipo.getValue())) {
             return new SitioCarpa(txtCodigo.getText(), txtNombre.getText(), capacidad, tarifa,
                     cbSuelo.getValue(), chkSombra.isSelected(), chkEnchufe.isSelected());
@@ -165,13 +263,7 @@ public class SitioController {
         return null;
     }
 
-    /** La vista no se actualiza sola: hay que volver a dibujar el listado. (Mañana: ObservableList.) */
-    private void refrescarListado() {
-        StringBuilder sb = new StringBuilder();
-        for (Sitio s : sitios) {
-            sb.append(s).append("\n");
-        }
-        txtListado.setText(sb.toString());
+    private void actualizarTotal() {
         lblTotal.setText(sitios.size() + " sitio(s) registrados");
     }
 

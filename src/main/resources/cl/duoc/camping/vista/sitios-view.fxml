@@ -5,14 +5,16 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- DÍA 8: vista de sitios. Izquierda: formulario. Centro: listado. -->
+<!-- DÍA 8: vista de sitios. Izquierda: formulario. Centro: listado.
+     DÍA 9: el listado pasa a ser una TableView. -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.camping.controlador.SitioController">
     <padding>
@@ -64,14 +66,12 @@
             </VBox>
 
             <HBox spacing="10">
-                <Button text="Agregar" onAction="#onAgregar" defaultButton="true"/>
+                <Button fx:id="btnAgregar" text="Agregar" onAction="#onAgregar" defaultButton="true"/>
+                <Button fx:id="btnActualizar" text="Actualizar" onAction="#onActualizar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
                 <Button text="Limpiar" onAction="#onLimpiar"/>
             </HBox>
-
-            <HBox spacing="10">
-                <TextField fx:id="txtCodigoEliminar" promptText="Código a eliminar" prefWidth="140"/>
-                <Button text="Eliminar" onAction="#onEliminar"/>
-            </HBox>
+            <Label text="Seleccione una fila para editarla o eliminarla." style="-fx-text-fill: #4b5d52;"/>
         </VBox>
     </left>
 
@@ -79,7 +79,15 @@
         <VBox spacing="6">
             <BorderPane.margin><Insets left="16"/></BorderPane.margin>
             <Label fx:id="lblTotal"/>
-            <TextArea fx:id="txtListado" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+            <TableView fx:id="tablaSitios" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="70"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="70"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="170"/>
+                    <TableColumn fx:id="colCapacidad" text="Capacidad" prefWidth="80"/>
+                    <TableColumn fx:id="colTarifa" text="Tarifa/noche" prefWidth="100"/>
+                </columns>
+            </TableView>
         </VBox>
     </center>
 </BorderPane>
