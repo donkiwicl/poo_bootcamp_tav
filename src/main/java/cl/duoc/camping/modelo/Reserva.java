@@ -8,6 +8,7 @@ import java.time.temporal.ChronoUnit;
  * Reserva de un sitio por un cliente.
  *
  * DÍA 3: composición. Una Reserva TIENE un Cliente y TIENE un Sitio.
+ * DÍA 5: el total suma el recargo eléctrico si el sitio implementa ConServicioElectrico.
  */
 public class Reserva {
 
@@ -83,8 +84,22 @@ public class Reserva {
         return mes == Month.DECEMBER || mes == Month.JANUARY || mes == Month.FEBRUARY;
     }
 
+    /** Tarifa de una noche incluyendo electricidad, si corresponde. */
+    public int calcularTarifaNocheConServicios() {
+        int tarifa = sitio.calcularTarifaNoche();               // polimorfismo: carpa o cabaña
+        if (sitio instanceof ConServicioElectrico electrico) {  // ¿cumple el contrato?
+            tarifa += electrico.recargoElectrico();
+        }
+        return tarifa;
+    }
+
+    /** true si esta reserva ocupa el sitio en alguna noche del rango [entrada, salida). */
+    public boolean seCruzaCon(LocalDate entrada, LocalDate salida) {
+        return entrada.isBefore(fechaSalida) && salida.isAfter(fechaEntrada);
+    }
+
     public int calcularTotal() {
-        double total = sitio.calcularTarifaNoche() * calcularNoches();
+        double total = calcularTarifaNocheConServicios() * calcularNoches();
         if (esTemporadaAlta()) {
             total = total * (1 + RECARGO_TEMPORADA_ALTA);
         }

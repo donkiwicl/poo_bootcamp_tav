@@ -5,11 +5,13 @@ package cl.duoc.camping.modelo;
  *
  * DÍA 4: subclase de Sitio.
  * (Sin ñ en el nombre de la clase: se evitan problemas de codificación.)
+ * DÍA 5: implementa ConServicioElectrico (todas las cabañas tienen luz).
  */
-public class Cabana extends Sitio {
+public class Cabana extends Sitio implements ConServicioElectrico {
 
     public static final int RECARGO_POR_DORMITORIO_ADICIONAL = 8000;
     public static final int RECARGO_COCINA = 10000;
+    public static final int RECARGO_ELECTRICO_POR_DORMITORIO = 2000;
 
     private int dormitorios;
     private boolean conCocina;
@@ -39,6 +41,20 @@ public class Cabana extends Sitio {
     public void setConCocina(boolean conCocina) {
         this.conCocina = conCocina;
     }
+
+    // ----- ConServicioElectrico -----
+
+    @Override
+    public boolean tieneElectricidad() {
+        return true;
+    }
+
+    @Override
+    public int recargoElectrico() {
+        return dormitorios * RECARGO_ELECTRICO_POR_DORMITORIO;
+    }
+
+    // ----- Sitio -----
 
     @Override
     public int calcularTarifaNoche() {

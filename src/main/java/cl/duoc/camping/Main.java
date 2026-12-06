@@ -1,8 +1,10 @@
 package cl.duoc.camping;
 
+import cl.duoc.camping.excepciones.ReservaInvalidaException;
 import cl.duoc.camping.gestor.GestorCamping;
 import cl.duoc.camping.modelo.Cabana;
 import cl.duoc.camping.modelo.Cliente;
+import cl.duoc.camping.modelo.ConServicioElectrico;
 import cl.duoc.camping.modelo.Reserva;
 import cl.duoc.camping.modelo.Sitio;
 import cl.duoc.camping.modelo.SitioCarpa;
@@ -15,6 +17,7 @@ import java.util.Scanner;
  * Camping Bosque Nativo - DSY1102 Bootcamp TAV
  *
  * DÍA 4: el menú crea SitioCarpa o Cabana según lo que elija el usuario.
+ * DÍA 5: listados polimórficos y manejo de ReservaInvalidaException.
  */
 public class Main {
 
@@ -37,6 +40,8 @@ public class Main {
                     case 6 -> listarClientes();
                     case 7 -> crearReserva();
                     case 8 -> listarReservas();
+                    case 9 -> listarPorTipo();
+                    case 10 -> listarConElectricidad();
                     case 0 -> System.out.println("¡Hasta pronto!");
                     default -> System.out.println("Opción no válida");
                 }
@@ -56,6 +61,8 @@ public class Main {
         System.out.println("6. Listar clientes");
         System.out.println("7. Crear reserva");
         System.out.println("8. Listar reservas");
+        System.out.println("9. Listar sitios por tipo");
+        System.out.println("10. Sitios con electricidad");
         System.out.println("0. Salir");
     }
 
@@ -82,7 +89,8 @@ public class Main {
         if (tipo == 1) {
             String suelo = leerTexto("Tipo de suelo (pasto/tierra/arena): ");
             boolean sombra = leerTexto("¿Tiene sombra? (s/n): ").trim().equalsIgnoreCase("s");
-            nuevo = new SitioCarpa(codigo, nombre, capacidad, tarifa, suelo, sombra);   // ...objeto de la subclase
+            boolean enchufe = leerTexto("¿Tiene enchufe? (s/n): ").trim().equalsIgnoreCase("s");
+            nuevo = new SitioCarpa(codigo, nombre, capacidad, tarifa, suelo, sombra, enchufe);   // ...objeto de la subclase
         } else {
             int dormitorios = leerEntero("Dormitorios: ");
             boolean cocina = leerTexto("¿Tiene cocina? (s/n): ").trim().equalsIgnoreCase("s");
@@ -119,8 +127,12 @@ public class Main {
         LocalDate entrada = leerFecha("Fecha de entrada (AAAA-MM-DD): ");
         LocalDate salida = leerFecha("Fecha de salida (AAAA-MM-DD): ");
         int personas = leerEntero("Personas: ");
-        Reserva r = gestor.crearReserva(rut, codigo, entrada, salida, personas);
-        System.out.println("Creada: " + r);
+        try {
+            Reserva r = gestor.crearReserva(rut, codigo, entrada, salida, personas);
+            System.out.println("Creada: " + r);
+        } catch (ReservaInvalidaException e) {
+            System.out.println("No se pudo reservar: " + e.getMessage());
+        }
     }
 
     private static void listarReservas() {
@@ -129,6 +141,22 @@ public class Main {
         }
         for (Reserva r : gestor.listarReservas()) {
             System.out.println(r);
+        }
+        System.out.println("Ingresos totales: $" + gestor.calcularIngresosTotales());
+    }
+
+    private static void listarPorTipo() {
+        String tipo = leerEntero("Tipo (1 = carpa, 2 = cabaña): ") == 1 ? "Carpa" : "Cabaña";
+        for (Sitio s : gestor.listarSitiosPorTipo(tipo)) {
+            System.out.println(s);
+        }
+    }
+
+    private static void listarConElectricidad() {
+        for (Sitio s : gestor.listarSitiosConElectricidad()) {
+            // Sabemos que cumple la interfaz: hacemos el cast seguro
+            ConServicioElectrico e = (ConServicioElectrico) s;
+            System.out.println(s.getCodigo() + " " + s.getNombre() + " - recargo eléctrico $" + e.recargoElectrico());
         }
     }
 

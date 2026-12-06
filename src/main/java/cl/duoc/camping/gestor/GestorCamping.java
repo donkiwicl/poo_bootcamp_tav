@@ -1,7 +1,9 @@
 package cl.duoc.camping.gestor;
 
+import cl.duoc.camping.excepciones.ReservaInvalidaException;
 import cl.duoc.camping.modelo.Cabana;
 import cl.duoc.camping.modelo.Cliente;
+import cl.duoc.camping.modelo.ConServicioElectrico;
 import cl.duoc.camping.modelo.Reserva;
 import cl.duoc.camping.modelo.Sitio;
 import cl.duoc.camping.modelo.SitioCarpa;
@@ -13,6 +15,7 @@ import java.util.ArrayList;
  * Clase gestora: administra las colecciones del camping.
  *
  * DÍA 3: CRUD con ArrayList.
+ * DÍA 5: polimorfismo en listados y excepción propia al reservar.
  * El día 8 su trabajo pasa a los controladores de JavaFX.
  */
 public class GestorCamping {
@@ -54,6 +57,28 @@ public class GestorCamping {
         return new ArrayList<>(sitios);   // copia: nadie modifica la lista interna desde afuera
     }
 
+    /** tipo: "Carpa" o "Cabaña". Usa getTipo(), que cada subclase responde a su manera. */
+    public ArrayList<Sitio> listarSitiosPorTipo(String tipo) {
+        ArrayList<Sitio> resultado = new ArrayList<>();
+        for (Sitio s : sitios) {
+            if (s.getTipo().equalsIgnoreCase(tipo)) {
+                resultado.add(s);
+            }
+        }
+        return resultado;
+    }
+
+    /** Sitios que cumplen el contrato ConServicioElectrico y tienen luz. */
+    public ArrayList<Sitio> listarSitiosConElectricidad() {
+        ArrayList<Sitio> resultado = new ArrayList<>();
+        for (Sitio s : sitios) {
+            if (s instanceof ConServicioElectrico e && e.tieneElectricidad()) {
+                resultado.add(s);
+            }
+        }
+        return resultado;
+    }
+
     // ==================== CLIENTES ====================
 
     public boolean agregarCliente(Cliente cliente) {
@@ -80,18 +105,44 @@ public class GestorCamping {
 
     // ==================== RESERVAS ====================
 
-    public Reserva crearReserva(String rut, String codigoSitio, LocalDate entrada, LocalDate salida, int personas) {
+    public Reserva crearReserva(String rut, String codigoSitio, LocalDate entrada, LocalDate salida, int personas)
+            throws ReservaInvalidaException {
         Cliente c = buscarCliente(rut);
         if (c == null) {
-            throw new IllegalArgumentException("No existe un cliente con RUT " + rut);
+            throw new ReservaInvalidaException("No existe un cliente con RUT " + rut);
         }
         Sitio s = buscarSitio(codigoSitio);
         if (s == null) {
-            throw new IllegalArgumentException("No existe el sitio " + codigoSitio);
+            throw new ReservaInvalidaException("No existe el sitio " + codigoSitio);
         }
-        Reserva r = new Reserva(c, s, entrada, salida, personas);
-        reservas.add(r);
-        return r;
+        if (!estaDisponible(s, entrada, salida)) {
+            throw new ReservaInvalidaException("El sitio " + s.getCodigo() + " ya está reservado en esas fechas");
+        }
+        try {
+            Reserva r = new Reserva(c, s, entrada, salida, personas);
+            reservas.add(r);
+            return r;
+        } catch (IllegalArgumentException e) {
+            // Traducimos el error de validación a una excepción del negocio
+            throw new ReservaInvalidaException(e.getMessage());
+        }
+    }
+
+    public boolean estaDisponible(Sitio sitio, LocalDate entrada, LocalDate salida) {
+        for (Reserva r : reservas) {
+            if (r.getSitio() == sitio && r.seCruzaCon(entrada, salida)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public int calcularIngresosTotales() {
+        int total = 0;
+        for (Reserva r : reservas) {
+            total += r.calcularTotal();
+        }
+        return total;
     }
 
     public ArrayList<Reserva> listarReservas() {
@@ -109,8 +160,8 @@ public class GestorCamping {
 
     /** Datos de ejemplo para no partir de cero en cada ejecución. */
     public void cargarDatosDeEjemplo() {
-        agregarSitio(new SitioCarpa("C-01", "Sitio junto al estero", 4, 18000, "pasto", false));
-        agregarSitio(new SitioCarpa("C-02", "Sitio bajo los coigües", 6, 22000, "tierra", true));
+        agregarSitio(new SitioCarpa("C-01", "Sitio junto al estero", 4, 18000, "pasto", false, false));
+        agregarSitio(new SitioCarpa("C-02", "Sitio bajo los coigües", 6, 22000, "tierra", true, true));
         agregarSitio(new Cabana("K-01", "Los Arrayanes", 5, 45000, 2, true));
         agregarCliente(new Cliente("12.345.678-5", "Ana Pérez", "ana@correo.cl", "+56 9 1234 5678"));
         agregarCliente(new Cliente("9.876.543-3", "Benjamín Soto", "bsoto@correo.cl", ""));
