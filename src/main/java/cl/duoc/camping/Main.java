@@ -1,60 +1,49 @@
 package cl.duoc.camping;
 
 import cl.duoc.camping.modelo.Cliente;
+import cl.duoc.camping.modelo.Sitio;
 
 /**
  * Camping Bosque Nativo - DSY1102 Bootcamp TAV
  *
- * DÍA 1: repaso de sintaxis Java usando el caso.
- *  - variables y tipos
- *  - condicionales (temporada alta / baja)
- *  - ciclos (detalle noche a noche)
- *  - primer objeto: Cliente
+ * DÍA 2: clases encapsuladas.
+ * Ahora los objetos se protegen solos: un dato inválido lanza una excepción
+ * y el objeto no queda corrupto. (try/catch se ve en detalle el día 5.)
  */
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== Camping Bosque Nativo ===");
+        System.out.println("=== Camping Bosque Nativo ===\n");
 
-        // 1. Variables y tipos
-        String nombreCamping = "Bosque Nativo";
-        int capacidadSitio = 4;          // personas
-        int tarifaBaseNoche = 18000;     // pesos chilenos
-        int noches = 3;
-        int personas = 3;
-        boolean temporadaAlta = true;    // temporada de verano
+        Cliente ana = new Cliente("12.345.678-5", "Ana Pérez", "ana@correo.cl", "+56 9 1234 5678");
+        Sitio sitio = new Sitio("c-01", "Sitio junto al estero", 4, 18000);
 
-        System.out.println("Camping: " + nombreCamping);
+        System.out.println("Cliente: " + ana);
+        System.out.println("Sitio:   " + sitio);
 
-        // 2. Condicionales: validar capacidad
-        if (personas > capacidadSitio) {
-            System.out.println("Error: el sitio admite máximo " + capacidadSitio + " personas.");
-            return;
+        // Lectura con getters
+        System.out.println("\nEl email de " + ana.getNombre() + " es " + ana.getEmail());
+        System.out.println("¿El sitio admite 5 personas? " + sitio.admite(5));
+
+        // Intento de dejar datos inválidos: ahora el objeto se defiende
+        System.out.println("\n--- Intentos inválidos ---");
+        try {
+            ana.setEmail("sin-arroba");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rechazado: " + e.getMessage());
+        }
+        try {
+            ana.setRut("12.345.678-9");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rechazado: " + e.getMessage());
+        }
+        try {
+            sitio.setCapacidad(0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rechazado: " + e.getMessage());
         }
 
-        // 3. Condicionales: recargo de temporada alta (+20%)
-        int tarifaNoche = tarifaBaseNoche;
-        if (temporadaAlta) {
-            tarifaNoche = (int) (tarifaBaseNoche * 1.2);
-        }
-
-        // 4. Ciclos: detalle noche a noche
-        int total = 0;
-        for (int i = 1; i <= noches; i++) {
-            total += tarifaNoche;
-            System.out.println("Noche " + i + ": $" + tarifaNoche + " (acumulado $" + total + ")");
-        }
-        System.out.println("Total estadía: $" + total);
-
-        // 5. Primer objeto del caso
-        Cliente cliente = new Cliente("12.345.678-5", "Ana Pérez", "ana@correo.cl", "+56 9 1234 5678");
-        cliente.mostrarDatos();
-
-        // 6. Problema para el día 2: nada impide esto...
-        cliente.email = "sin-arroba";
-        cliente.rut = "";
-        System.out.println("\nDespués de modificar sin control:");
-        cliente.mostrarDatos();
-        System.out.println("¿Cómo evitamos datos inválidos? -> Día 2: encapsulamiento.");
+        System.out.println("\nEl cliente sigue intacto: " + ana);
+        System.out.println("El sitio sigue intacto:   " + sitio);
     }
 }

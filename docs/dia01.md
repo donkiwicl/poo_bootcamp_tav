@@ -96,4 +96,4 @@ Responde en una línea cada una:
 3. ¿Qué problema tiene que los atributos de `Cliente` sean `public`?
 
 ---
-[← Índice](../README.md) · Siguiente: Día 2 (próximamente)
+[← Índice](../README.md) · [Día 2](dia02.md)

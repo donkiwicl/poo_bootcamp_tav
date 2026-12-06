@@ -48,7 +48,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | Día | Semana equivalente | Tema | Rama | Guía |
 |---|---|---|---|---|
 | 1 | S1 | Entorno, Git y repaso de sintaxis Java | `dia01` | [docs/dia01.md](docs/dia01.md) |
-| 2 | S2 | Clases, objetos y encapsulamiento | `dia02` | próximamente |
+| 2 | S2 | Clases, objetos y encapsulamiento | `dia02` | [docs/dia02.md](docs/dia02.md) |
 | 3 | S3 | Composición, ArrayList y clase gestora | `dia03` | próximamente |
 | 4 | S4 | Herencia y clases abstractas | `dia04` | próximamente |
 | 5 | S5 | Polimorfismo, interfaces y excepciones | `dia05` | próximamente |
