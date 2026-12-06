@@ -63,7 +63,7 @@ El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la te
 | 15 | S15 | Integración JavaFX + DAO | `dia15` | [docs/dia15.md](docs/dia15.md) |
 | 16 | S16 | **EP3** + retro y avance EFT | `dia16` | [docs/dia16.md](docs/dia16.md) |
 | 17 | S17 | Repaso y recuperativo | `dia17` | [docs/dia17.md](docs/dia17.md) |
-| 18 | S18 | **Defensa EFT** | `dia18` | próximamente |
+| 18 | S18 | **Defensa EFT** | `dia18` | [docs/dia18.md](docs/dia18.md) |
 
 En días de prueba la rama tiene el mismo código del día anterior; solo cambia la guía, que trae la retro.
 
