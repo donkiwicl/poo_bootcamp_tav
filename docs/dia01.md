@@ -1,6 +1,6 @@
 # Día 1 · Entorno, Git y repaso de sintaxis Java
 
-**Equivale a la semana 1** · Rama: `dia01`
+**Equivale a la semana 1** · Rama: `dia01` · [Presentación](https://donkiwicl.github.io/poo_bootcamp_tav/slides/index.html?dia=01)
 
 ## Objetivo
 

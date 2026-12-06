@@ -28,6 +28,12 @@ Este repositorio es tu fuente de consulta para todo el semestre.
 
 Requisitos: JDK 21, Maven (o el que trae el IDE), IntelliJ IDEA Community o el IDE que uses en clases. JavaFX 21.0.6 se agrega el día 7.
 
+## Material complementario
+
+Presentaciones de cada clase en GitHub Pages: **https://donkiwicl.github.io/poo_bootcamp_tav/**
+
+Cada día tiene presentación (`docs/slides/md/diaNN.md`) y guía (`docs/diaNN.md`).
+
 ## El caso
 
 El **Camping Bosque Nativo** arrienda sitios para carpa y cabañas durante la temporada de verano y necesita un sistema para administrar sitios, clientes y reservas.

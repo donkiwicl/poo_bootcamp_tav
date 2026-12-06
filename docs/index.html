@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camping Bosque Nativo · DSY1102 Bootcamp TAV</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; color: #1d2a22; background: #fafcfa; }
+    h1 { color: #1f5132; margin-bottom: 4px; }
+    .sub { color: #4b5d52; margin-top: 0; }
+    .unidad { margin-top: 28px; color: #1f5132; border-bottom: 2px solid #cfe3d6; padding-bottom: 4px; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 8px; }
+    li:nth-child(odd) { background: #eef6f0; }
+    .n { font-weight: 700; min-width: 64px; }
+    .t { flex: 1; }
+    .eval .t { font-weight: 700; color: #8a3b12; }
+    a { color: #2e7d4f; }
+    .links a { margin-left: 10px; white-space: nowrap; }
+    footer { margin-top: 32px; font-size: 14px; color: #4b5d52; }
+  </style>
+</head>
+<body>
+  <h1>Camping Bosque Nativo</h1>
+  <p class="sub">DSY1102 · Desarrollo Orientado a Objetos · Bootcamp TAV — material complementario por clase</p>
+  <p>Cada día tiene una presentación y una guía. El código de cada clase está en la rama del mismo nombre del
+    <a href="https://github.com/donkiwicl/poo_bootcamp_tav">repositorio</a>.</p>
+  <div id="lista"></div>
+  <footer>Profesor Roberto Moreno · rob.morenop@profesor.duoc.cl</footer>
+  <script>
+    var repo = 'https://github.com/donkiwicl/poo_bootcamp_tav';
+    var unidades = [
+      { titulo: 'Unidad 1 · Programación orientada a objetos en Java', dias: [
+        [1, 'Entorno, Git y repaso de sintaxis Java'],
+        [2, 'Clases, objetos y encapsulamiento'],
+        [3, 'Composición, ArrayList y clase gestora'],
+        [4, 'Herencia y clases abstractas'],
+        [5, 'Polimorfismo, interfaces y excepciones'],
+        [6, 'EP1 + retro', true] ] },
+      { titulo: 'Unidad 2 · Interfaces gráficas con JavaFX', dias: [
+        [7, 'JavaFX: Stage, Scene y FXML'],
+        [8, 'MVC: controlador y validaciones'],
+        [9, 'TableView y ObservableList'],
+        [10, 'Navegación entre vistas'],
+        [11, 'EP2 + retro', true] ] },
+      { titulo: 'Unidad 3 · Persistencia de datos', dias: [
+        [12, 'Persistencia JSON · lanzamiento EFT'],
+        [13, 'SQL: MySQL y Oracle'],
+        [14, 'JDBC y patrón DAO'],
+        [15, 'Integración JavaFX + DAO'],
+        [16, 'EP3 + retro y avance EFT', true],
+        [17, 'Repaso y recuperativo'],
+        [18, 'Defensa EFT', true] ] }
+    ];
+    var html = '';
+    unidades.forEach(function (u) {
+      html += '<h2 class="unidad">' + u.titulo + '</h2><ul>';
+      u.dias.forEach(function (d) {
+        var nn = (d[0] < 10 ? '0' : '') + d[0];
+        html += '<li class="' + (d[2] ? 'eval' : '') + '"><span class="n">Día ' + d[0] + '</span>' +
+          '<span class="t">' + d[1] + '</span><span class="links">' +
+          '<a href="slides/index.html?dia=' + nn + '">Presentación</a>' +
+          '<a href="' + repo + '/blob/main/docs/dia' + nn + '.md">Guía</a>' +
+          '<a href="' + repo + '/tree/dia' + nn + '">Código</a></span></li>';
+      });
+      html += '</ul>';
+    });
+    document.getElementById('lista').innerHTML = html;
+  </script>
+</body>
+</html>

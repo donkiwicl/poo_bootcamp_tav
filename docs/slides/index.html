@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camping Bosque Nativo · DSY1102 Bootcamp</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <style>
+    :root { --r-main-font-size: 32px; --r-heading-color: #1f5132; --r-link-color: #2e7d4f; }
+    .reveal h1 { font-size: 1.9em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal pre { width: 100%; font-size: 0.55em; box-shadow: none; }
+    .reveal pre code { max-height: 560px; }
+    .reveal table { font-size: 0.7em; }
+    .reveal blockquote { background: #eef6f0; border-left: 6px solid #2e7d4f; width: 90%; padding: 0.4em 0.8em; font-style: normal; }
+    .reveal .small { font-size: 0.7em; }
+    .volver { position: fixed; left: 12px; bottom: 10px; z-index: 30; font: 14px sans-serif; }
+    .volver a { color: #2e7d4f; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="volver"><a href="../index.html">← Índice del bootcamp</a></div>
+  <div class="reveal"><div class="slides" id="slides"></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    // Uso: slides/index.html?dia=03
+    var dia = new URLSearchParams(location.search).get('dia') || '01';
+    if (!/^\d{2}$/.test(dia)) { dia = '01'; }
+    document.title = 'Día ' + parseInt(dia, 10) + ' · Camping Bosque Nativo';
+    var section = document.createElement('section');
+    section.setAttribute('data-markdown', 'md/dia' + dia + '.md');
+    section.setAttribute('data-separator', '^\\r?\\n---\\r?\\n$');
+    section.setAttribute('data-separator-vertical', '^\\r?\\n--\\r?\\n$');
+    section.setAttribute('data-separator-notes', '^Nota:');
+    document.getElementById('slides').appendChild(section);
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      width: 1280,
+      height: 760,
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+</body>
+</html>
