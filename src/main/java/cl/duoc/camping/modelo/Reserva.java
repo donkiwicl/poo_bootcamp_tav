@@ -9,6 +9,7 @@ import java.time.temporal.ChronoUnit;
  *
  * DÍA 3: composición. Una Reserva TIENE un Cliente y TIENE un Sitio.
  * DÍA 5: el total suma el recargo eléctrico si el sitio implementa ConServicioElectrico.
+ * DÍA 10: cálculos también como métodos static, para estimar antes de reservar.
  */
 public class Reserva {
 
@@ -80,17 +81,12 @@ public class Reserva {
 
     /** Diciembre, enero y febrero son temporada alta. */
     public boolean esTemporadaAlta() {
-        Month mes = fechaEntrada.getMonth();
-        return mes == Month.DECEMBER || mes == Month.JANUARY || mes == Month.FEBRUARY;
+        return esTemporadaAlta(fechaEntrada);
     }
 
     /** Tarifa de una noche incluyendo electricidad, si corresponde. */
     public int calcularTarifaNocheConServicios() {
-        int tarifa = sitio.calcularTarifaNoche();               // polimorfismo: carpa o cabaña
-        if (sitio instanceof ConServicioElectrico electrico) {  // ¿cumple el contrato?
-            tarifa += electrico.recargoElectrico();
-        }
-        return tarifa;
+        return calcularTarifaNocheConServicios(sitio);
     }
 
     /** true si esta reserva ocupa el sitio en alguna noche del rango [entrada, salida). */
@@ -99,8 +95,28 @@ public class Reserva {
     }
 
     public int calcularTotal() {
-        double total = calcularTarifaNocheConServicios() * calcularNoches();
-        if (esTemporadaAlta()) {
+        return calcularTotal(sitio, fechaEntrada, fechaSalida);
+    }
+
+    // ---------- cálculos estáticos: sirven para estimar sin crear la reserva (día 10) ----------
+
+    public static boolean esTemporadaAlta(LocalDate fecha) {
+        Month mes = fecha.getMonth();
+        return mes == Month.DECEMBER || mes == Month.JANUARY || mes == Month.FEBRUARY;
+    }
+
+    public static int calcularTarifaNocheConServicios(Sitio sitio) {
+        int tarifa = sitio.calcularTarifaNoche();               // polimorfismo: carpa o cabaña
+        if (sitio instanceof ConServicioElectrico electrico) {  // ¿cumple el contrato?
+            tarifa += electrico.recargoElectrico();
+        }
+        return tarifa;
+    }
+
+    public static int calcularTotal(Sitio sitio, LocalDate entrada, LocalDate salida) {
+        long noches = ChronoUnit.DAYS.between(entrada, salida);
+        double total = calcularTarifaNocheConServicios(sitio) * noches;
+        if (esTemporadaAlta(entrada)) {
             total = total * (1 + RECARGO_TEMPORADA_ALTA);
         }
         return (int) Math.round(total);

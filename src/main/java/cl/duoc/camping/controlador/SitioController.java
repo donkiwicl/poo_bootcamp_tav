@@ -1,10 +1,11 @@
 package cl.duoc.camping.controlador;
 
+import cl.duoc.camping.datos.DatosCamping;
 import cl.duoc.camping.modelo.Cabana;
+import cl.duoc.camping.modelo.Reserva;
 import cl.duoc.camping.modelo.Sitio;
 import cl.duoc.camping.modelo.SitioCarpa;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -27,6 +28,7 @@ import java.util.Optional;
  *
  * DÍA 8: MVC. El controlador asume el trabajo de GestorCamping con los sitios.
  * DÍA 9: ObservableList + TableView. La tabla se actualiza sola al cambiar la lista.
+ * DÍA 10: la lista ya no vive aquí: viene de DatosCamping, compartida con la vista de reservas.
  */
 public class SitioController {
 
@@ -59,8 +61,8 @@ public class SitioController {
     @FXML private TableColumn<Sitio, Integer> colCapacidad;
     @FXML private TableColumn<Sitio, Integer> colTarifa;
 
-    // ---------- Datos ----------
-    private final ObservableList<Sitio> sitios = FXCollections.observableArrayList();
+    // ---------- Datos (compartidos) ----------
+    private final ObservableList<Sitio> sitios = DatosCamping.getInstancia().getSitios();
 
     @FXML
     public void initialize() {
@@ -71,11 +73,6 @@ public class SitioController {
         onCambiarTipo();
 
         configurarTabla();
-
-        sitios.add(new SitioCarpa("C-01", "Sitio junto al estero", 4, 18000, "pasto", false, false));
-        sitios.add(new SitioCarpa("C-02", "Sitio bajo los coigües", 6, 22000, "tierra", true, true));
-        sitios.add(new Cabana("K-01", "Los Arrayanes", 5, 45000, 2, true));
-
         modoNuevo();
     }
 
@@ -174,6 +171,13 @@ public class SitioController {
         Sitio s = tablaSitios.getSelectionModel().getSelectedItem();
         if (s == null) {
             return;
+        }
+        for (Reserva r : DatosCamping.getInstancia().getReservas()) {
+            if (r.getSitio() == s) {
+                mostrarAlerta(Alert.AlertType.WARNING, "No se puede eliminar",
+                        "El sitio " + s.getCodigo() + " tiene reservas asociadas.");
+                return;
+            }
         }
         Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION,
                 "¿Eliminar " + s.getCodigo() + " - " + s.getNombre() + "?");
