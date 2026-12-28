@@ -19,33 +19,23 @@ Camping Bosque Nativo · DSY1102 Bootcamp TAV
 
 ---
 
-## Sorteo de EA
-
-A cada integrante se le sortea **EA1, EA2 o EA3**
-
-- Presenta la EA que le tocó
-- Responde sobre las otras dos
-
-Ambos deben dominar las tres unidades
-
----
-
 ## Estructura
 
 | Min | |
 |---|---|
-| 0–1 | Sorteo |
-| 1–4 | El caso + demo CRUD y base de datos |
-| 4–7 | Integrante 1: su EA + preguntas |
-| 7–10 | Integrante 2: su EA + preguntas |
+| 0–2 | El caso |
+| 2–6 | Demo CRUD + base de datos |
+| 6–10 | Preguntas a **ambos** |
 
 ---
 
 ## Qué se pregunta
 
-- **EA1:** validaciones, clase abstracta, subclases, interfaz
-- **EA2:** fx:id ↔ controlador, formulario → modelo
-- **EA3:** DAO, tablas, `?`, herencia en tablas
+- Validaciones del modelo
+- Clase abstracta, subclases, interfaz
+- fx:id ↔ controlador
+- DAO, tablas, `?`
+- Herencia en tablas
 
 Sobre **su propio código**
 
